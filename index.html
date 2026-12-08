@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CleanCity — Public Waste Collection Monitoring System. Together for a Cleaner City. Empowering citizens to report waste and municipalities to monitor collection.">
+  <title>CleanCity | Public Waste Collection Monitoring System</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Civic Utility Bar -->
+  <div class="civic-topbar d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center py-2">
+      <div class="d-flex align-items-center gap-3">
+        <span class="topbar-badge">
+          <i class="bi bi-building-check me-1"></i> Smart-City Civic Initiative
+        </span>
+        <span class="topbar-divider"></span>
+        <span class="topbar-text">Public Waste Collection Monitoring System</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="topbar-tagline">
+          <i class="bi bi-leaf-fill me-1"></i> Together for a Cleaner City
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation -->
+  <header class="sticky-top">
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light bg-white cc-navbar" aria-label="Primary Navigation">
+      <div class="container">
+        <!-- Brand Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="#0B3B24"/>
+              <path d="M10 27V19L15 15L20 19V27" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 27V13L25 10L30 13V27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 27H32" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="25" cy="17" r="1.5" fill="#34D399"/>
+              <circle cx="25" cy="21.5" r="1.5" fill="#34D399"/>
+              <path d="M14.5 27V23" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="d-flex flex-column lh-1">
+            <span class="brand-title">CleanCity</span>
+            <span class="brand-subtitle">Smart Sanitation Portal</span>
+          </span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="navbar-toggler cc-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About CleanCity</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#features">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#how-it-works">How It Works</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+
+          <!-- Admin Portal Login Link -->
+          <div class="d-flex align-items-center mt-2 mt-lg-0">
+            <a
+              href="admin-login.html"
+              class="btn btn-cc-login d-inline-flex align-items-center gap-2"
+              aria-label="Municipal Admin Login"
+            >
+              <i class="bi bi-person-lock"></i>
+              <span>Login</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="cc-hero position-relative overflow-hidden">
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      <div class="container position-relative z-1 py-5">
+        <div class="row align-items-center g-5 py-lg-4">
+          <!-- Hero Copy -->
+          <div class="col-lg-6 reveal">
+            <div class="hero-eyebrow d-inline-flex align-items-center gap-2 mb-3">
+              <span class="eyebrow-dot"></span>
+              <span>Public Waste Collection Monitoring System</span>
+            </div>
+
+            <h1 class="hero-heading mb-3">Keep Our City Clean and Healthy</h1>
+
+            <p class="hero-lead mb-3">
+              <strong>CleanCity</strong> connects residents and municipal sanitation departments on a unified smart-city platform—enabling real-time public garbage reporting and transparent municipal collection monitoring.
+            </p>
+
+            <p class="hero-tagline mb-4">
+              <i class="bi bi-patch-check-fill me-2"></i>Together for a Cleaner City
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="report.html" class="btn btn-cc-primary btn-lg d-inline-flex align-items-center gap-2">
+                <i class="bi bi-megaphone-fill"></i>
+                <span>Report Garbage</span>
+              </a>
+              <a href="admin-login.html" class="btn btn-cc-outline-light btn-lg d-inline-flex align-items-center gap-2">
+                <i class="bi bi-speedometer2"></i>
+                <span>Explore Dashboard</span>
+              </a>
+            </div>
+
+            <!-- Civic Architecture Pillars -->
+            <div class="hero-pillars pt-3">
+              <div class="row g-3">
+                <div class="col-4">
+                  <div class="pillar-item">
+                    <i class="bi bi-geo-alt"></i>
+                    <span>Citizen Reporting</span>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="pillar-item">
+                    <i class="bi bi-eye"></i>
+                    <span>Ward Monitoring</span>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="pillar-item">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Verified Cleanup</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Schematic Preview Card (Visual Architecture Representation) -->
+          <div class="col-lg-6 reveal reveal-delay-1">
+            <div class="hero-schematic-card">
+              <div class="schematic-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="schematic-icon"><i class="bi bi-diagram-3-fill"></i></span>
+                  <div>
+                    <div class="schematic-title">CleanCity Smart Ecosystem</div>
+                    <div class="schematic-subtitle">Civic Reporting &amp; Municipal Oversight Flow</div>
+                  </div>
+                </div>
+                <span class="schematic-tag">Architecture</span>
+              </div>
+
+              <div class="schematic-body">
+                <!-- Citizen Side -->
+                <div class="schematic-module">
+                  <div class="d-flex align-items-start gap-3">
+                    <div class="module-badge module-badge-green">
+                      <i class="bi bi-phone-fill"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <h2 class="h6 fw-bold mb-1 text-dark">1. Public Garbage Reporting</h2>
+                      <p class="small text-secondary mb-2">
+                        Citizens flag overflowing bins, roadside litter, or missed pickups with location tags and photo evidence.
+                      </p>
+                      <div class="d-flex flex-wrap gap-2">
+                        <span class="mini-chip"><i class="bi bi-geo-alt-fill me-1"></i>GPS Tagging</span>
+                        <span class="mini-chip"><i class="bi bi-camera-fill me-1"></i>Photo Proof</span>
+                        <span class="mini-chip"><i class="bi bi-tags-fill me-1"></i>Waste Category</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="schematic-connector" aria-hidden="true">
+                  <i class="bi bi-arrow-down-short"></i>
+                  <span>Routed to Assigned Municipal Ward</span>
+                </div>
+
+                <!-- Municipal Side -->
+                <div class="schematic-module">
+                  <div class="d-flex align-items-start gap-3">
+                    <div class="module-badge module-badge-dark">
+                      <i class="bi bi-building-gear"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <h2 class="h6 fw-bold mb-1 text-dark">2. Municipal Collection Monitoring</h2>
+                      <p class="small text-secondary mb-2">
+                        Ward supervisors monitor zone queues, dispatch sanitation crews, and verify completed waste clearance.
+                      </p>
+                      <div class="d-flex flex-wrap gap-2">
+                        <span class="mini-chip"><i class="bi bi-truck me-1"></i>Crew Dispatch</span>
+                        <span class="mini-chip"><i class="bi bi-clock-history me-1"></i>SLA Tracking</span>
+                        <span class="mini-chip"><i class="bi bi-check2-circle me-1"></i>Closure Audit</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About CleanCity Section -->
+    <section id="about" class="cc-section bg-white">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5 reveal">
+          <div class="col-lg-8">
+            <span class="section-label">About CleanCity</span>
+            <h2 class="section-title mt-2 mb-3">A Smart-City Initiative for Urban Hygiene &amp; Accountability</h2>
+            <p class="section-subtitle mb-0">
+              CleanCity is a community-driven Public Waste Collection Monitoring System designed to replace fragmented manual complaints with a structured, transparent civic coordination framework.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- Public Garbage Reporting Pillar -->
+          <div class="col-lg-6 reveal">
+            <div class="about-pillar-card h-100">
+              <div class="pillar-icon-wrap mb-4">
+                <i class="bi bi-megaphone"></i>
+              </div>
+              <h3 class="h4 fw-bold text-dark-green mb-3">Public Garbage Reporting</h3>
+              <p class="text-secondary mb-4">
+                Urban cleanliness begins with active community participation. CleanCity empowers residents, students, and local shopkeepers to report sanitation issues quickly without navigating complex bureaucratic channels.
+              </p>
+              <ul class="cc-checklist list-unstyled mb-0">
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span>Report overflowing community bins, illegal dumping, or uncollected street waste.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span>Attach precise ward/street location details and visual evidence for rapid assessment.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span>Follow report progress transparently from submission through final cleanup.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Municipal Monitoring Pillar -->
+          <div class="col-lg-6 reveal reveal-delay-1">
+            <div class="about-pillar-card about-pillar-dark h-100">
+              <div class="pillar-icon-wrap pillar-icon-light mb-4">
+                <i class="bi bi-pc-display-horizontal"></i>
+              </div>
+              <h3 class="h4 fw-bold text-white mb-3">Municipal Monitoring</h3>
+              <p class="text-white-75 mb-4">
+                Municipal sanitation departments gain structured visibility across wards and collection zones, turning citizen reports into actionable field operations and measurable civic accountability.
+              </p>
+              <ul class="cc-checklist cc-checklist-light list-unstyled mb-0">
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span>Centralized monitoring of open, assigned, and resolved waste collection tasks by ward.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span>Prioritize high-density waste hotspots and coordinate collection vehicles efficiently.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span>Require post-cleanup photo verification before closing municipal service tickets.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="cc-section cc-surface-mint">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5 reveal">
+          <div class="col-lg-8">
+            <span class="section-label">Core Capabilities</span>
+            <h2 class="section-title mt-2 mb-3">Built for Citizen Convenience &amp; Municipal Precision</h2>
+            <p class="section-subtitle mb-0">
+              Every module in CleanCity is structured around clarity, reliability, and coordinated public sanitation workflows.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Feature 1 -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="feature-card h-100">
+              <div class="feature-icon">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Geo-Tagged Reporting</h3>
+              <p class="text-secondary mb-0">
+                Pinpoint exact street locations, landmarks, and municipal wards so sanitation teams reach the affected site without delay.
+              </p>
+            </article>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+            <article class="feature-card h-100">
+              <div class="feature-icon">
+                <i class="bi bi-grid-1x2-fill"></i>
+              </div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Municipal Command View</h3>
+              <p class="text-secondary mb-0">
+                Organized ward-level overview enabling supervisors to monitor pending requests, urgency levels, and collection progress.
+              </p>
+            </article>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+            <article class="feature-card h-100">
+              <div class="feature-icon">
+                <i class="bi bi-truck"></i>
+              </div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Crew Dispatch Coordination</h3>
+              <p class="text-secondary mb-0">
+                Assign waste pickup tasks directly to zone collection crews and optimize daily vehicle routing across neighborhoods.
+              </p>
+            </article>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="feature-card h-100">
+              <div class="feature-icon">
+                <i class="bi bi-camera-fill"></i>
+              </div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Before &amp; After Verification</h3>
+              <p class="text-secondary mb-0">
+                Ensure genuine resolution with visual proof before and after waste clearance, strengthening public trust.
+              </p>
+            </article>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+            <article class="feature-card h-100">
+              <div class="feature-icon">
+                <i class="bi bi-arrow-repeat"></i>
+              </div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Transparent Status Stages</h3>
+              <p class="text-secondary mb-0">
+                Clear lifecycle tracking across Reported, Under Review, Crew Assigned, and Collected stages for complete accountability.
+              </p>
+            </article>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+            <article class="feature-card h-100">
+              <div class="feature-icon">
+                <i class="bi bi-bar-chart-line-fill"></i>
+              </div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Sanitation Hotspot Insights</h3>
+              <p class="text-secondary mb-0">
+                Identify recurring waste accumulation zones to support better bin placement, scheduling, and civic awareness drives.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="cc-section bg-white">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5 reveal">
+          <div class="col-lg-8">
+            <span class="section-label">Operational Workflow</span>
+            <h2 class="section-title mt-2 mb-3">How CleanCity Works</h2>
+            <p class="section-subtitle mb-0">
+              A structured four-step cycle connecting public reporting with municipal field action.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 position-relative workflow-row">
+          <!-- Step 1 -->
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="step-card h-100">
+              <div class="step-number">01</div>
+              <div class="step-icon"><i class="bi bi-camera"></i></div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Citizen Reports Waste</h3>
+              <p class="text-secondary small mb-0">
+                A resident spots uncollected garbage or an overflowing bin and submits a location-tagged report with an image.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+            <div class="step-card h-100">
+              <div class="step-number">02</div>
+              <div class="step-icon"><i class="bi bi-signpost-split"></i></div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Ward Routing &amp; Triage</h3>
+              <p class="text-secondary small mb-0">
+                The platform categorizes the waste type and routes the ticket to the responsible municipal ward supervisor.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+            <div class="step-card h-100">
+              <div class="step-number">03</div>
+              <div class="step-icon"><i class="bi bi-truck-front"></i></div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Collection Dispatch</h3>
+              <p class="text-secondary small mb-0">
+                Sanitation crews are assigned to the site, collect the waste safely, and log collection completion.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+            <div class="step-card h-100">
+              <div class="step-number">04</div>
+              <div class="step-icon"><i class="bi bi-patch-check"></i></div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Verified Closure</h3>
+              <p class="text-secondary small mb-0">
+                Supervisors review post-clearance proof and close the report, keeping neighborhoods clean and accountable.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Civic Banner -->
+        <div class="civic-callout mt-5 reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="callout-badge mb-2 d-inline-block">Phase 1 Foundation Complete</span>
+              <h3 class="h4 fw-bold text-white mb-2">CleanCity Smart-City Portal Architecture</h3>
+              <p class="text-white-75 mb-0">
+                Interactive Garbage Reporting workflows and the Municipal Monitoring Dashboard are planned for the upcoming development phases.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="#contact" class="btn btn-cc-primary btn-lg">
+                <span>Contact Project Team</span>
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="cc-section cc-surface-mint">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5 reveal">
+          <div class="col-lg-8">
+            <span class="section-label">Contact &amp; Coordination</span>
+            <h2 class="section-title mt-2 mb-3">Get in Touch with CleanCity</h2>
+            <p class="section-subtitle mb-0">
+              College Community Smart-City Project — Public Waste Collection Monitoring System.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="contact-card h-100">
+              <div class="contact-icon mb-3">
+                <i class="bi bi-building"></i>
+              </div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Community Project Cell</h3>
+              <p class="text-secondary mb-2">
+                Department of Computer Science &amp; Civic Innovation<br>
+                College Community Outreach Wing
+              </p>
+              <span class="contact-meta"><i class="bi bi-clock me-1"></i>Mon – Sat, 9:00 AM – 5:00 PM</span>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+            <div class="contact-card h-100">
+              <div class="contact-icon mb-3">
+                <i class="bi bi-envelope-paper"></i>
+              </div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Civic &amp; Project Desk</h3>
+              <p class="text-secondary mb-2">
+                For municipal coordination inquiries, academic review, or community sanitation partnerships:
+              </p>
+              <a href="mailto:cleancity.project@community.edu" class="contact-link">
+                cleancity.project@community.edu
+              </a>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-lg-4 reveal reveal-delay-2">
+            <div class="contact-card h-100">
+              <div class="contact-icon mb-3">
+                <i class="bi bi-layers-half"></i>
+              </div>
+              <h3 class="h5 fw-bold text-dark-green mb-2">Project Status</h3>
+              <p class="text-secondary mb-2">
+                <strong>Phase 1:</strong> Official Smart-City Landing Page, Responsive Navigation, &amp; Civic Architecture Overview.
+              </p>
+              <span class="contact-meta text-success fw-semibold">
+                <i class="bi bi-check2-all me-1"></i>Ready for Phase 2 Approval
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="cc-footer">
+    <div class="container py-5">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" rx="10" fill="#146C43"/>
+                <path d="M10 27V19L15 15L20 19V27" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 27V13L25 10L30 13V27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 27H32" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div>
+              <div class="fw-bold fs-5 text-white lh-1">CleanCity</div>
+              <div class="small text-emerald-soft">Public Waste Collection Monitoring System</div>
+            </div>
+          </div>
+          <p class="footer-desc mb-2">
+            A smart-city civic platform concept promoting clean neighborhoods through transparent citizen garbage reporting and coordinated municipal monitoring.
+          </p>
+          <p class="footer-tagline mb-0">
+            <i class="bi bi-leaf-fill me-1"></i> Together for a Cleaner City
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-3 offset-lg-1">
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="list-unstyled footer-links mb-0">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About CleanCity</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h4 class="footer-heading">System Modules</h4>
+          <ul class="list-unstyled footer-links mb-0">
+            <li><a href="#about">Public Garbage Reporting</a></li>
+            <li><a href="#about">Municipal Monitoring</a></li>
+            <li><a href="#features">Ward &amp; Zone Tracking</a></li>
+            <li><a href="#how-it-works">Resolution Workflow</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="footer-divider my-4">
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-white-50">
+        <span>&copy; <span id="currentYear">2026</span> CleanCity — Public Waste Collection Monitoring System.</span>
+        <span>College Community Smart-City Project</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="btn-back-to-top" type="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>

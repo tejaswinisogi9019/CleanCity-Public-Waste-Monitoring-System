@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Municipal Admin Dashboard — CleanCity Public Waste Collection Monitoring System.">
+  <title>Municipal Admin Dashboard | CleanCity</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Shared Smart-City Theme Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cc-admin-body d-flex flex-column min-vh-100">
+
+  <!-- Top Civic Utility Bar -->
+  <div class="civic-topbar d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center py-2">
+      <div class="d-flex align-items-center gap-3">
+        <span class="topbar-badge">
+          <i class="bi bi-shield-check me-1"></i> Municipal Command Center
+        </span>
+        <span class="topbar-divider"></span>
+        <span class="topbar-text">Public Waste Collection Monitoring System</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="topbar-tagline">
+          <i class="bi bi-lock-fill me-1"></i> Authenticated Admin Session
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Sticky Header -->
+  <header class="sticky-top">
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light bg-white cc-navbar" aria-label="Admin Navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="admin.html">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="#0B3B24"/>
+              <path d="M10 27V19L15 15L20 19V27" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 27V13L25 10L30 13V27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 27H32" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="25" cy="17" r="1.5" fill="#34D399"/>
+              <circle cx="25" cy="21.5" r="1.5" fill="#34D399"/>
+              <path d="M14.5 27V23" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="d-flex flex-column lh-1">
+            <span class="brand-title">CleanCity</span>
+            <span class="brand-subtitle">Municipal Admin</span>
+          </span>
+        </a>
+
+        <button class="navbar-toggler cc-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbarNav" aria-controls="adminNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="adminNavbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" href="admin.html" aria-current="page">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Public Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="report.html">Report Portal</a>
+            </li>
+          </ul>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-2 mt-lg-0">
+            <div class="admin-user-pill">
+              <i class="bi bi-person-circle text-success"></i>
+              <div class="lh-1">
+                <div id="adminDisplayName" class="fw-bold small text-dark-green">Administrator</div>
+                <div id="adminDisplayUsername" class="admin-user-sub">@admin</div>
+              </div>
+            </div>
+            <button type="button" id="adminLogoutBtn" class="btn btn-cc-logout d-inline-flex align-items-center gap-2">
+              <i class="bi bi-box-arrow-right"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1 pb-5">
+    <!-- Municipal Dashboard Sub-Hero -->
+    <section class="cc-subhero cc-admin-hero position-relative overflow-hidden">
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      <div class="container position-relative z-1">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <div class="hero-eyebrow d-inline-flex align-items-center gap-2 mb-2">
+              <span class="eyebrow-dot"></span>
+              <span>Phase 4 • Municipal Sanitation Monitoring</span>
+            </div>
+            <h1 class="h2 fw-bold text-white mb-1">Waste Complaint Operations Dashboard</h1>
+            <p class="text-white-75 mb-0">
+              Monitor citizen waste reports across municipal wards, inspect uploaded photographs securely, and update resolution statuses.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <button type="button" id="refreshReportsBtn" class="btn btn-back-home d-inline-flex align-items-center gap-2">
+              <i class="bi bi-arrow-clockwise"></i>
+              <span>Refresh Data</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container mt-4">
+      <!-- Dashboard Alert Banner -->
+      <div id="dashboardAlert" class="alert d-none align-items-center gap-2 mb-4" role="alert"></div>
+
+      <!-- Summary KPI Cards -->
+      <section aria-label="Complaint Statistics" class="mb-4">
+        <div class="row g-3">
+          <div class="col-6 col-lg-3">
+            <div class="kpi-card kpi-total h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="kpi-label">Total Complaints</span>
+                <span class="kpi-icon kpi-icon-dark"><i class="bi bi-clipboard-data"></i></span>
+              </div>
+              <div id="statTotal" class="kpi-value">0</div>
+              <div class="kpi-foot">All recorded citizen reports</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="kpi-card kpi-pending h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="kpi-label">Pending</span>
+                <span class="kpi-icon kpi-icon-amber"><i class="bi bi-hourglass-split"></i></span>
+              </div>
+              <div id="statPending" class="kpi-value">0</div>
+              <div class="kpi-foot">Awaiting crew assignment</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="kpi-card kpi-progress h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="kpi-label">In Progress</span>
+                <span class="kpi-icon kpi-icon-blue"><i class="bi bi-truck"></i></span>
+              </div>
+              <div id="statInProgress" class="kpi-value">0</div>
+              <div class="kpi-foot">Dispatched for cleanup</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="kpi-card kpi-resolved h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="kpi-label">Resolved</span>
+                <span class="kpi-icon kpi-icon-green"><i class="bi bi-check2-circle"></i></span>
+              </div>
+              <div id="statResolved" class="kpi-value">0</div>
+              <div class="kpi-foot">Verified &amp; closed</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filter Bar -->
+      <section aria-label="Search and Filter Complaints" class="admin-panel-card mb-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="searchComplaintId" class="form-label cc-form-label small mb-1">Search by Complaint ID</label>
+            <div class="input-group">
+              <span class="input-group-text cc-input-addon"><i class="bi bi-search"></i></span>
+              <input
+                type="search"
+                id="searchComplaintId"
+                class="form-control cc-form-control"
+                placeholder="e.g., CC-2026-0001"
+              >
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+            <label for="filterWard" class="form-label cc-form-label small mb-1">Filter by Ward</label>
+            <select id="filterWard" class="form-select cc-form-select">
+              <option value="">All Wards</option>
+              <option value="Ward 01 - Central Civic Zone">Ward 01 - Central Civic Zone</option>
+              <option value="Ward 02 - North Market Precinct">Ward 02 - North Market Precinct</option>
+              <option value="Ward 03 - East Residential Sector">Ward 03 - East Residential Sector</option>
+              <option value="Ward 04 - Green Park Colony">Ward 04 - Green Park Colony</option>
+              <option value="Ward 05 - College & Campus Zone">Ward 05 - College &amp; Campus Zone</option>
+              <option value="Ward 06 - South Transit Hub">Ward 06 - South Transit Hub</option>
+              <option value="Ward 07 - West Industrial Estate">Ward 07 - West Industrial Estate</option>
+              <option value="Ward 08 - Riverfront Precinct">Ward 08 - Riverfront Precinct</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-2">
+            <label for="filterCategory" class="form-label cc-form-label small mb-1">Waste Category</label>
+            <select id="filterCategory" class="form-select cc-form-select">
+              <option value="">All Categories</option>
+              <option value="Garbage pile">Garbage pile</option>
+              <option value="Plastic waste">Plastic waste</option>
+              <option value="Construction waste">Construction waste</option>
+              <option value="Food waste">Food waste</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-2">
+            <label for="filterStatus" class="form-label cc-form-label small mb-1">Status</label>
+            <select id="filterStatus" class="form-select cc-form-select">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-2">
+            <button type="button" id="clearFiltersBtn" class="btn btn-outline-success w-100">
+              <i class="bi bi-x-circle me-1"></i>Reset Filters
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Complaints Table Card -->
+      <section aria-label="Complaints List" class="admin-panel-card p-0 overflow-hidden">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-4 py-3 border-bottom bg-light-mint">
+          <h2 class="h5 fw-bold text-dark-green mb-0">
+            <i class="bi bi-table me-2 text-success"></i>Citizen Waste Complaints
+          </h2>
+          <span id="resultsCountLabel" class="small fw-semibold text-secondary">Loading complaints...</span>
+        </div>
+
+        <!-- Desktop / Tablet Responsive Table -->
+        <div class="table-responsive d-none d-md-block">
+          <table class="table table-hover align-middle mb-0 cc-admin-table">
+            <thead>
+              <tr>
+                <th scope="col">Complaint ID</th>
+                <th scope="col">Citizen Name</th>
+                <th scope="col">Waste Category</th>
+                <th scope="col">Ward &amp; Locality</th>
+                <th scope="col">Submitted At</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody id="complaintsTableBody">
+              <tr>
+                <td colspan="7" class="text-center py-5 text-secondary">
+                  <span class="spinner-border spinner-border-sm me-2 text-success" role="status" aria-hidden="true"></span>
+                  Loading municipal complaints...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Card List View (< 768px) -->
+        <div id="complaintsMobileList" class="d-md-none p-3 d-flex flex-column gap-3">
+          <div class="text-center py-4 text-secondary small">
+            <span class="spinner-border spinner-border-sm me-2 text-success" role="status" aria-hidden="true"></span>
+            Loading municipal complaints...
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Complaint Detail & Photo Modal -->
+  <div class="modal fade" id="complaintDetailModal" tabindex="-1" aria-labelledby="complaintDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content cc-modal-content">
+        <div class="modal-header cc-modal-header">
+          <div>
+            <div class="small text-emerald-soft fw-semibold">Municipal Complaint Record</div>
+            <h2 class="modal-title h5 fw-bold text-white mb-0" id="complaintDetailModalLabel">Complaint Details</h2>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div id="modalFeedbackAlert" class="alert d-none mb-3" role="alert"></div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-3 border-bottom">
+            <div>
+              <span class="small text-secondary d-block">Complaint ID</span>
+              <span id="modalComplaintId" class="fs-5 fw-bold text-dark-green"></span>
+            </div>
+            <div class="text-sm-end">
+              <span class="small text-secondary d-block mb-1">Current Status</span>
+              <span id="modalStatusBadge"></span>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <div class="summary-kv">
+                <div class="summary-kv-label">Citizen Name</div>
+                <div id="modalCitizenName" class="summary-kv-value"></div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="summary-kv">
+                <div class="summary-kv-label">Waste Category</div>
+                <div id="modalWasteCategory" class="summary-kv-value"></div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="summary-kv">
+                <div class="summary-kv-label">Municipal Ward</div>
+                <div id="modalWard" class="summary-kv-value"></div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="summary-kv">
+                <div class="summary-kv-label">Area / Locality</div>
+                <div id="modalLocality" class="summary-kv-value"></div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="summary-kv">
+                <div class="summary-kv-label">Complete Address</div>
+                <div id="modalAddress" class="summary-kv-value"></div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="summary-kv">
+                <div class="summary-kv-label">GPS Coordinates</div>
+                <div id="modalGps" class="summary-kv-value"></div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="summary-kv">
+                <div class="summary-kv-label">Submitted Date &amp; Time</div>
+                <div id="modalSubmittedAt" class="summary-kv-value"></div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="summary-kv">
+                <div class="summary-kv-label">Problem Description</div>
+                <div id="modalDescription" class="summary-kv-value fw-normal"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secure Photo Display -->
+          <div class="summary-kv mb-4">
+            <div class="summary-kv-label mb-2">
+              <i class="bi bi-shield-lock me-1 text-success"></i>Complaint Photograph (Authenticated View Only)
+            </div>
+            <div id="modalPhotoStatus" class="small text-secondary mb-2 d-none"></div>
+            <img id="modalPhotoImg" class="modal-complaint-photo d-none" src="" alt="Citizen reported waste site">
+          </div>
+
+          <!-- Status Update Controls -->
+          <div class="status-update-box">
+            <label for="modalStatusSelect" class="form-label cc-form-label mb-2">
+              Update Complaint Workflow Status
+            </label>
+            <div class="row g-2 align-items-center">
+              <div class="col-sm-7">
+                <select id="modalStatusSelect" class="form-select cc-form-select">
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+              <div class="col-sm-5">
+                <button type="button" id="saveStatusBtn" class="btn btn-cc-primary w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                  <i class="bi bi-check2-circle"></i>
+                  <span>Update Status</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="cc-footer py-3 mt-auto">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-white-50">
+      <span>&copy; <span id="currentYear">2026</span> CleanCity — Public Waste Collection Monitoring System.</span>
+      <span>Municipal Administration Portal</span>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Shared Navigation Script -->
+  <script src="script.js"></script>
+
+  <!-- Protected Admin Dashboard Script -->
+  <script src="admin.js"></script>
+</body>
+</html>
